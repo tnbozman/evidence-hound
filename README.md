@@ -1,5 +1,7 @@
 # Evidence Hound
 
+<img src="docs/assets/brand/logo.svg" alt="Evidence Hound logo: a paw print over a shield with a tick" width="120" align="right">
+
 [![CI](https://github.com/tnbozman/evidence-hound/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tnbozman/evidence-hound/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/tnbozman/evidence-hound/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/tnbozman/evidence-hound/security/code-scanning)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tnbozman/evidence-hound/badge)](https://scorecard.dev/viewer/?uri=github.com/tnbozman/evidence-hound)
