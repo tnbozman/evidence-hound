@@ -35,7 +35,7 @@ Reviewed 2026-11-26 (s19-01).
 | `src/` | Production code. | release | keep |
 | `templates/` | `dotnet new` template for a new collector. | person, CI | keep |
 | `tests/` | Unit, contract, functional and script tests. | CI | keep |
-| `tools/` | Pinned Python and Node tools for the docs site, changelog and Markdown lint. | CI | keep. A compiled Python file committed under `tools/docs/hooks/__pycache__/` is removed and ignored. |
+| `tools/` | Pinned Python and Node tools for the docs site (with its theme overrides), changelog and Markdown lint. | CI | keep. A compiled Python file committed under `tools/docs/hooks/__pycache__/` is removed and ignored. |
 
 ## `src/`
 
@@ -84,6 +84,7 @@ Reviewed 2026-11-26 (s19-01).
 | Folder | Purpose | Users | Verdict |
 | --- | --- | --- | --- |
 | `docs/adopt/` | Guides for adopting a framework or migrating from spreadsheets. | person | keep; s19-08 places them on one route |
+| `docs/assets/` | The logo, favicons and brand colours, used by the README, the docs site and the cheat sheet. | person | keep |
 | `docs/collectors/` | One reference page per collector. | person, agent | keep |
 | `docs/deploy/` | Backups, hardening and updates of a deployment. | person | keep |
 | `docs/design/` | Design records: agent-driven onboarding, guided review, REST collector. | person (contributors) | keep |
