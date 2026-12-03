@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Render docs/cheatsheet.md as a two-page HTML cheat sheet: boxed command groups on page 1, usage paths on page 2."""
+import base64
 import html
+import os
 import re
 import sys
 
@@ -33,21 +35,26 @@ def command(item):
     opts = "".join(f'<div class="o">{inline(o)}</div>' for o in item["opts"])
     return f'<div class="c"><div class="n">{inline(name)}</div><div class="d">{inline(desc)}</div>{opts}</div>'
 
-def page(title, sub, boxes, render, cls):
+def logo(src):
+    with open(os.path.join(os.path.dirname(src), "assets", "brand", "logo.svg"), "rb") as f:
+        return f'<img class="logo" alt="" src="data:image/svg+xml;base64,{base64.b64encode(f.read()).decode()}">'
+
+def page(title, sub, boxes, render, cls, mark):
     body = "".join(f'<section class="box"><h2>{inline(b["title"])}</h2>{render(b)}</section>' for b in boxes)
-    return f'<div class="page"><header><h1>{html.escape(title)}</h1><span>{sub}</span></header><div class="{cls}">{body}</div></div>'
+    return f'<div class="page"><header>{mark}<h1>{html.escape(title)}</h1><span>{sub}</span></header><div class="{cls}">{body}</div></div>'
 
 def main(src, out):
     title, intro, sections = parse(open(src, encoding="utf-8").read())
     intro = inline(re.sub(r" The PDF is rendered.*$", "", intro))
-    commands = page(title, intro, sections["Commands"], lambda b: "".join(command(i) for i in b["items"]), "cols")
+    mark = logo(src)
+    commands = page(title, intro, sections["Commands"], lambda b: "".join(command(i) for i in b["items"]), "cols", mark)
     paths = page(title + ": typical paths", "Agent steps run in the person's coding assistant; <b class=\"p\">Person</b> steps need a terminal.",
-                 sections["Typical paths"], lambda b: "<ol>" + "".join(f"<li>{inline(i['text'])}</li>" for i in b["items"]) + "</ol>", "grid")
+                 sections["Typical paths"], lambda b: "<ol>" + "".join(f"<li>{inline(i['text'])}</li>" for i in b["items"]) + "</ol>", "grid", mark)
     css = """@page{size:A4 landscape;margin:7mm}*{box-sizing:border-box}
 body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:6.9pt;color:#111;margin:0;background:#fff}
 .page{page-break-after:always;height:196mm;overflow:hidden}.page:last-child{page-break-after:auto}
-header{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #111;margin-bottom:4px;padding-bottom:2px}
-h1{font-size:15pt;margin:0;white-space:nowrap;font-family:"DejaVu Sans Mono",monospace}header span{font-size:6.8pt;color:#333}
+header{display:flex;align-items:center;gap:10px;border-bottom:2px solid #111;margin-bottom:4px;padding-bottom:2px}
+h1{font-size:15pt;margin:0;white-space:nowrap;font-family:"DejaVu Sans Mono",monospace}header span{font-size:6.8pt;color:#333}.logo{width:5.5mm;height:5.5mm;flex:none}
 .cols{column-count:4;column-gap:5px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .box{break-inside:avoid;border:1.2px solid #111;border-radius:3px;margin:0 0 5px;padding:0 4px 3px}
 h2{font-size:7.6pt;margin:0 -4px 3px;padding:2px 4px;background:#111;color:#fff;letter-spacing:.2px}

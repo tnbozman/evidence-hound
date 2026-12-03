@@ -1,0 +1,12 @@
+/* Evidence Hound brand colours for the docs site: navy header, amber accent (the logo's palette). */
+:root {
+  --md-primary-fg-color: #14233a;
+  --md-primary-fg-color--light: #2b3d5c;
+  --md-primary-fg-color--dark: #0b1526;
+  --md-accent-fg-color: #c98a12;
+}
+[data-md-color-scheme="slate"] {
+  --md-accent-fg-color: #e3a52b;
+  /* Navy links would vanish on the dark background. */
+  --md-typeset-a-color: #e3a52b;
+}

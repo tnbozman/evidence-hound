@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Evidence Hound</title>
+  <rect width="512" height="512" rx="112" fill="#14233A"/>
+  <g transform="translate(0 -10)">
+  <g fill="#E3A52B">
+    <ellipse cx="128" cy="206" rx="40" ry="52" transform="rotate(-24 128 206)"/>
+    <ellipse cx="210" cy="136" rx="40" ry="54" transform="rotate(-8 210 136)"/>
+    <ellipse cx="302" cy="136" rx="40" ry="54" transform="rotate(8 302 136)"/>
+    <ellipse cx="384" cy="206" rx="40" ry="52" transform="rotate(24 384 206)"/>
+  </g>
+  <path d="M256 236 L366 274 V340 C366 396 318 432 256 452 C194 432 146 396 146 340 V274 Z" fill="#F4F1EA"/>
+  <path d="M204 340 L242 378 L312 300" fill="none" stroke="#14233A" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
