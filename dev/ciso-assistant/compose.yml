@@ -32,7 +32,7 @@ services:
       start_period: 420s
 
   frontend:
-    image: ghcr.io/intuitem/ciso-assistant-community/frontend:v4.3.4
+    image: ghcr.io/intuitem/ciso-assistant-community/frontend:v4.3.5
     restart: unless-stopped
     environment:
       PUBLIC_BACKEND_API_URL: http://backend:8000/api
