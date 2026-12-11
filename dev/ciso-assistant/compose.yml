@@ -15,7 +15,7 @@ x-backend-env: &backend-env
 
 services:
   backend:
-    image: ghcr.io/intuitem/ciso-assistant-community/backend:v4.3.4
+    image: ghcr.io/intuitem/ciso-assistant-community/backend:v4.4.1
     restart: unless-stopped
     environment: *backend-env
     volumes:
