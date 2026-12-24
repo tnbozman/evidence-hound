@@ -4,7 +4,7 @@
 # Runs as the non-root `app` user and works on a read-only root filesystem.
 # Base images are pinned by digest; Dependabot keeps them current.
 
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60 AS build
 WORKDIR /src
 # global.json is left out: it pins the dev SDK band, and this stage uses the SDK image pinned above.
 COPY Directory.Build.props Directory.Packages.props ./
@@ -33,7 +33,7 @@ RUN rid="linux-$([ "$TARGETARCH" = arm64 ] && echo arm64 || echo x64)" \
 # so a named volume mounted there starts writable.
 RUN mkdir -p /data/var/lib/evidence-hound
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0-noble-chiseled@sha256:d7841dcba3234bd757f835cdaf03de1cae42b301e7f19677cd87a7bbc2064b27
+FROM mcr.microsoft.com/dotnet/runtime:10.0-noble-chiseled@sha256:4b36d20ce5c8478d4510d9c122decdbc449b9265784cf0c5d2f7955aefead3d0
 LABEL org.opencontainers.image.title="Evidence Hound runner" \
       org.opencontainers.image.description="Collects compliance evidence and publishes it to CISO Assistant" \
       org.opencontainers.image.source="https://github.com/tnbozman/evidence-hound" \
