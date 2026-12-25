@@ -4,7 +4,7 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup Label="Runtime">
-    <PackageVersion Include="JsonSchema.Net" Version="9.7.1" />
+    <PackageVersion Include="JsonSchema.Net" Version="9.7.3" />
     <PackageVersion Include="Azure.Identity" Version="1.21.0" />
     <PackageVersion Include="Cronos" Version="0.13.0" />
     <!-- Transitive (Azure.Identity, WireMock.Net): pinned up from 10.0.2 for CVE-2026-128145. -->
