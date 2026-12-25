@@ -3,6 +3,17 @@
 Features and fixes in each release of Evidence Hound, from its Conventional Commits. The sprint files in
 [docs/sprints](docs/sprints/README.md) say what each task delivered and how it was checked.
 
+## 1.0.2 (2026-12-25)
+
+### Features
+
+- paw and shield logo, favicons and docs colours (brand)
+
+### Fixes
+
+- list docs/assets in the repo map (brand)
+- refresh test project lock files for WireMock.Net 2.35.0 (deps)
+- security patches for .NET 10.0.16, YamlDotNet 18.1.2 and Microsoft.Bcl.Cryptography (deps)
 ## 1.0.1 (2026-11-26)
 
 ### Features

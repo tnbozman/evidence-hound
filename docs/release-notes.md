@@ -1,5 +1,18 @@
 # Release notes
 
+## 1.0.2
+
+A security patch. It changes no command's behaviour.
+
+- **.NET 10.0.16** in the runner image and the libraries, with the December fixes for .NET and ASP.NET Core.
+- **YamlDotNet 18.1.2**, which stops a crafted YAML file from exhausting the stack.
+- **Microsoft.Bcl.Cryptography 10.0.16** (CVE-2026-128145).
+- **PostgreSQL 16.16** in the reference deployment, and patch updates to smaller libraries.
+- **A new logo**, on the docs site, README and cheat sheet.
+
+To upgrade, pin `ghcr.io/tnbozman/evidence-hound:1.0.2` in `deploy/deploy.env` and run
+`dotnet tool update --global EvidenceHound.Cli --version 1.0.2`.
+
 ## 1.0.1
 
 A patch to release 3 that adds learning material and changes no command's behaviour.
